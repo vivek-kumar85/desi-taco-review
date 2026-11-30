@@ -15,10 +15,14 @@ if (location.protocol === "http:" && location.hostname !== "localhost" && locati
 <title>Review The Desi Taco Co.</title>
 <link rel="icon" type="image/png" sizes="48x48" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap">
+<link rel="preload" href="fonts/baloo2-800-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* Baloo 2 from this site, not Google Fonts: no extra connection, nothing
+   blocking the first paint on a slow phone network. One 17 KB weight (Latin
+   only) serves the 700 and 800 headings; two single-weight rules because old
+   browsers don't read weight ranges. */
+@font-face { font-family: "Baloo 2"; src: url(fonts/baloo2-800-latin.woff2) format("woff2"); font-weight: 700; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+2010-203A, U+20B9; }
+@font-face { font-family: "Baloo 2"; src: url(fonts/baloo2-800-latin.woff2) format("woff2"); font-weight: 800; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+2010-203A, U+20B9; }
 /* "Neon night": the stall's own signboard look. Navy ground, the glowing
    logo, and the logo's five colours as accents. One narrow column for a phone
    at the counter.
@@ -60,6 +64,8 @@ button, input, textarea { -webkit-appearance: none; -moz-appearance: none; appea
 button, a { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 main {
   max-width: 480px;
+  /* a phone on its side pads for the notch; keep the 448px column anyway */
+  max-width: calc(448px + max(16px, env(safe-area-inset-left, 0px)) + max(16px, env(safe-area-inset-right, 0px)));
   margin: 0 auto;
   padding: 16px 16px 40px;
   padding: calc(16px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) calc(40px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
@@ -75,7 +81,7 @@ h1 .pop { color: var(--yellow); }
 .lede { margin: 0; color: var(--muted); max-width: 34em; text-wrap: balance; }
 .lede b { color: var(--yellow); }
 
-.btn { display: block; width: 100%; text-align: center; text-decoration: none; border: 0; border-radius: 999px; padding: 13px 18px 11px; cursor: pointer; }
+.btn { display: block; width: 100%; min-height: 44px; text-align: center; text-decoration: none; border: 0; border-radius: 999px; padding: 13px 18px 11px; cursor: pointer; }
 .btn span { display: block; font: 800 1.2rem/1.15 var(--display); }
 .btn small { display: block; font: 500 .82rem/1.3 var(--body); opacity: .9; text-wrap: balance; }
 .btn-write { color: var(--night); background: var(--yellow); box-shadow: 0 6px 22px rgba(253, 241, 9, .25); }
@@ -110,7 +116,7 @@ h1 .pop { color: var(--yellow); }
 .nudge { border-radius: 14px; box-shadow: 0 0 0 2px var(--yellow); }
 .card[hidden] { display: none; }
 /* the review, shown before anything is copied or opened */
-.review { display: block; width: 100%; resize: none; overflow: hidden; font: 16px/1.55 var(--body); color: var(--ink); background: var(--night); border: 1.5px solid var(--line); border-left: 4px solid var(--yellow); border-radius: 12px; padding: 12px 14px; }
+.review { display: block; width: 100%; resize: none; overflow-x: hidden; overflow-y: auto; font: 16px/1.55 var(--body); color: var(--ink); background: var(--night); border: 1.5px solid var(--line); border-left: 4px solid var(--yellow); border-radius: 12px; padding: 12px 14px; }
 .review.editing { border-color: var(--cyan); border-left-color: var(--yellow); box-shadow: 0 0 0 3px rgba(11, 183, 233, .2); }
 /* Write another + Edit side by side, wrapping onto two lines on the smallest phones (no flex gap: old iOS) */
 .again-row { margin: -10px 0 0; text-align: center; }
@@ -121,7 +127,8 @@ h1 .pop { color: var(--yellow); }
 .status:empty { display: none; }
 .status.ok { color: var(--green); font-weight: 600; }
 .status.warn { color: #ffd166; font-weight: 600; }
-.status a { color: var(--cyan); }
+/* the fallback links show up exactly when something went wrong: make them easy to hit */
+.status a { display: inline-block; min-height: 44px; padding: 12px 6px; color: var(--cyan); }
 /* the 4-tap picture guide for Google's own review page */
 .guide-wrap { display: grid; grid-gap: 12px; gap: 12px; padding-top: 4px; border-top: 1px solid var(--line); }
 .guide-title { margin: 8px 0 0; text-align: center; font-weight: 700; font-size: .95rem; color: var(--ink); }
@@ -149,9 +156,16 @@ button:focus-visible, a:focus-visible, textarea:focus-visible, .other:focus-visi
   .logo { width: 108px; height: 108px; }
   .card { padding: 16px 12px; }
   .chips button { padding: 8px 12px; font-size: .9rem; }
+  .btn { padding: 14px 16px 12px; }
   .btn span { font-size: 1.08rem; }
   .guide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .btn-again { padding: 10px 14px; font-size: .95rem; }
+}
+/* phone on its side: a smaller logo so the first choices show without scrolling */
+@media (orientation: landscape) and (max-height: 500px) {
+  main { grid-gap: 14px; gap: 14px; }
+  .hero { grid-gap: 2px; gap: 2px; }
+  .logo { width: 72px; height: 72px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .chips button { transition: background-color .12s, color .12s, border-color .12s; }
@@ -161,7 +175,7 @@ button:focus-visible, a:focus-visible, textarea:focus-visible, .other:focus-visi
 <body>
 <main>
   <header class="hero">
-    <div class="logo"><picture><source type="image/webp" srcset="logo.webp"><img src="logo.png" width="128" height="128" alt="The Desi Taco Co."></picture></div>
+    <div class="logo"><picture><source type="image/avif" srcset="logo.avif"><source type="image/webp" srcset="logo.webp"><img src="logo.png" width="128" height="128" alt="The Desi Taco Co." fetchpriority="high"></picture></div>
     <h1>Thanks for coming <span class="pop">by!</span></h1>
     <p class="lede">Tap what you had. We write your review, you just paste it on Google. <b>Takes 30 seconds.</b></p>
   </header>
@@ -694,6 +708,12 @@ button:focus-visible, a:focus-visible, textarea:focus-visible, .other:focus-visi
   }
   edit.addEventListener("click", function () { if (review && !busy) editing(text.readOnly); });
   text.addEventListener("input", fit);
+  // turning the phone changes the width: measure the review again so none of it hides
+  var refit = 0;
+  window.addEventListener("resize", function () {
+    if (preview.hidden || refit) return;
+    refit = setTimeout(function () { refit = 0; fit(); }, 120);
+  });
 
   function show(after) {
     if (busy) return;
