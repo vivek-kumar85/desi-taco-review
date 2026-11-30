@@ -53,7 +53,6 @@
   };
 
   var BAD = {
-    "Waiting time": ["the wait was a bit long", "I had to wait longer than expected", "the order took a while", "it took quite long to get the food", "the service was slow"],
     "Too spicy": ["it was a bit too spicy for me", "the spice was too much for me", "it was too hot for my taste", "the masala was too strong for me", "it was way too spicy"],
     "Not spicy enough": ["it could have used more spice", "I wanted a bit more heat", "it was a bit mild for me", "I'd have liked it spicier", "it needed more masala"],
     "Small portions": ["portions could be bigger", "the portion felt small", "I was still a bit hungry after", "the quantity was less", "it wasn't very filling"],
