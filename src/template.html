@@ -128,7 +128,7 @@ h1 .pop { color: var(--yellow); }
 .status.ok { color: var(--green); font-weight: 600; }
 .status.warn { color: #ffd166; font-weight: 600; }
 /* the fallback links show up exactly when something went wrong: make them easy to hit */
-.status a { display: inline-block; min-height: 44px; padding: 12px 6px; color: var(--cyan); }
+.status a { display: inline-block; min-height: 44px; padding: 12px 0; color: var(--cyan); }
 /* the 4-tap picture guide for Google's own review page */
 .guide-wrap { display: grid; grid-gap: 12px; gap: 12px; padding-top: 4px; border-top: 1px solid var(--line); }
 .guide-title { margin: 8px 0 0; text-align: center; font-weight: 700; font-size: .95rem; color: var(--ink); }
@@ -143,10 +143,72 @@ h1 .pop { color: var(--yellow); }
 .guide-note b { color: var(--ink); white-space: nowrap; }
 .honest { margin: 0; font-size: .9rem; color: var(--muted); text-align: center; }
 .honest b { color: var(--ink); }
-/* follow us: one small link at the end, never competing with the review */
-.links { text-align: center; }
-.links a { display: inline-block; vertical-align: top; min-height: 44px; padding: 11px 18px; border: 1.5px solid; border-radius: 999px; font: 700 .9rem/1.2 var(--body); text-decoration: none; }
-.links .insta { color: #f5a6d6; border-color: rgba(214, 41, 118, .75); }
+/* Instagram, the "forbidden button": a lit dhaba signboard in the page's own
+   neon-night colours, with truck-art touches: a navy board with red pinstripes,
+   swaying jhalar tassels, hand-painted "TAP MAT KARNA!" (yellow, red truck
+   shadow), FOLLOW OK PLEASE (after HORN OK PLEASE) and "Dekho magar pyaar se"
+   over hazard stripes. The joke warning makes people
+   curious; the reason makes it obviously a joke. It plays once when it comes into
+   view, again when they come back from posting on Google, and changes its tune
+   after they tap. The Instagram logo itself never moves (Meta's brand rules).
+   Transform/opacity plus one small background sweep, so cheap phones stay smooth;
+   nothing moves for people who turned motion off. */
+/* the dhaba signboard: a dark frame with marquee bulbs all round (the owner's
+   idea). The bulbs are laid out by the script (three chase phases, re-laid
+   whenever the sign changes size); they only chase while the sign is on screen. */
+.ig-sign { position: relative; padding: 16px; border-radius: 26px; background: #0b1230; background: linear-gradient(160deg, #1d2660 0%, #0b1230 55%, #151d4d 100%); box-shadow: inset 0 0 0 2px #2a3474, inset 0 0 0 4px #0b1230, 0 0 34px rgba(11, 183, 233, .22), 0 12px 30px rgba(0, 0, 0, .45); }
+.ig-bulbs { position: absolute; top: 0; left: 0; right: 0; bottom: 0; pointer-events: none; }
+.ig-bulbs i { position: absolute; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #fff 0, #fffbd2 28%, #fdf109 62%, #d6c200 100%); box-shadow: 0 0 7px 2px rgba(253, 241, 9, .65); }
+.ig-off i { background: #2c3466; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .45); }
+.ig { position: relative; overflow: hidden; text-align: center; color: var(--ink); background: #131b47; background: radial-gradient(70% 45% at 50% 28%, rgba(11, 183, 233, .14), rgba(19, 27, 71, 0) 70%), var(--night-2); border: 3px solid var(--night); border-radius: 12px; padding: 30px 14px 28px; display: grid; grid-gap: 10px; gap: 10px; box-shadow: inset 0 0 0 5px var(--night-2), inset 0 0 0 7px var(--red); }
+.ig p { margin: 0; }
+.ig-fringe { position: absolute; top: 0; left: 6px; right: 6px; height: 17px; -webkit-transform-origin: 50% 0; transform-origin: 50% 0; background-image: radial-gradient(circle at 50% 0, var(--red) 0, var(--red) 8px, transparent 8.5px), radial-gradient(circle at 50% 0, var(--green) 0, var(--green) 8px, transparent 8.5px), radial-gradient(circle at 50% 0, var(--cyan) 0, var(--cyan) 8px, transparent 8.5px), radial-gradient(circle at 50% 0, var(--orange) 0, var(--orange) 8px, transparent 8.5px), radial-gradient(circle at 50% 70%, var(--yellow) 0, var(--yellow) 2.2px, transparent 2.7px); background-size: 64px 17px, 64px 17px, 64px 17px, 64px 17px, 16px 17px; background-position: 0 0, 16px 0, 32px 0, 48px 0, 8px 0; background-repeat: repeat-x; }
+.ig-hazard { position: absolute; left: 0; right: 0; bottom: 0; height: 12px; border-top: 2px solid var(--line); background: repeating-linear-gradient(-45deg, var(--red) 0, var(--red) 8px, var(--night) 8px, var(--night) 16px); }
+.ig-thanks { justify-self: center; padding: 5px 14px 4px; border-radius: 14px; background: var(--green); color: #fff; font: 800 1.05rem/1.2 var(--display); }
+.ig-thanks[hidden] { display: none; }
+.ig-warn { display: flex; align-items: center; justify-content: center; }
+.ig-flower { flex: 0 0 auto; margin: 0 7px; font-size: 1.35rem; line-height: 1; color: var(--red); }
+.ig-paint + .ig-flower { color: var(--green); }
+.ig-paint { display: inline-block; font: 800 1.75rem/1.1 var(--display); font-size: clamp(1.25rem, 6.4vw, 2.1rem); letter-spacing: .02em; text-transform: uppercase; color: var(--yellow); text-shadow: 1px 1px 0 var(--red), 2px 2px 0 var(--red), 3px 3px 0 var(--red), 4px 4px 0 #8e1418, 5px 5px 0 #8e1418, 0 0 18px rgba(253, 241, 9, .35); -webkit-transform: rotate(-2deg); transform: rotate(-2deg); }
+.ig-line { font-weight: 700; color: var(--ink); text-wrap: balance; }
+.ig-btn { position: relative; display: block; margin: 4px 0 14px; border-radius: 999px; text-decoration: none; color: #fff; }
+/* the shine is a white band in the button's own background (parked off the left
+   edge), swept across by moving the background: nothing ever sticks out */
+.ig-face { position: relative; display: flex; align-items: center; justify-content: center; min-height: 62px; padding: 10px 16px; border: 3px solid var(--night); border-radius: 999px; background-color: #d62976; background-image: linear-gradient(100deg, rgba(255, 255, 255, 0) 40%, rgba(255, 255, 255, .55) 50%, rgba(255, 255, 255, 0) 60%), linear-gradient(45deg, #feda75 0%, #fa7e1e 22%, #d62976 50%, #962fbf 78%, #4f5bd5 100%); background-size: 300% 100%, 100% 100%; background-position: 100% 0, 0 0; background-repeat: no-repeat; border-color: rgba(255, 255, 255, .9); box-shadow: 0 0 0 3px var(--night), 0 8px 26px rgba(214, 41, 118, .5); }
+.ig-glyph { flex: 0 0 28px; width: 28px; height: 28px; margin-right: 10px; }
+.ig-label { display: block; min-width: 0; text-align: left; }
+.ig-cta { display: block; font: 800 1.15rem/1.1 var(--display); font-size: clamp(1rem, 4.7vw, 1.35rem); letter-spacing: .03em; text-transform: uppercase; }
+.ig-cta b { display: inline-block; margin: 0 2px; padding: 1px 6px 0; border-radius: 999px; background: #fff; color: #d62976; }
+.ig-handle { display: block; font: 600 .8rem/1.25 var(--body); }
+.ig-btn:after { content: ""; position: absolute; top: -5px; right: -5px; bottom: -5px; left: -5px; border-radius: 999px; border: 2px solid var(--yellow); opacity: 0; pointer-events: none; }
+.ig-finger { position: absolute; right: 9%; bottom: -24px; font-size: 1.7rem; line-height: 1; pointer-events: none; }
+.ig-small { font-size: .88rem; color: var(--muted); text-wrap: balance; }
+.ig-slogan { font: 800 1.05rem/1.2 var(--display); font-style: italic; color: var(--cyan); }
+.ig-slogan:before, .ig-slogan:after { content: "✿"; font-style: normal; color: var(--red); margin: 0 8px; }
+@media (prefers-reduced-motion: no-preference) {
+  .ig-sign.play .ig-paint { -webkit-animation: ig-shake .7s ease-in-out .2s 1 both; animation: ig-shake .7s ease-in-out .2s 1 both; }
+  .ig-sign.play .ig-fringe { -webkit-animation: ig-sway 1.3s ease-in-out .1s 2; animation: ig-sway 1.3s ease-in-out .1s 2; }
+  .ig-sign.play .ig-btn:after { -webkit-animation: ig-pulse 1.5s ease-out .6s 3; animation: ig-pulse 1.5s ease-out .6s 3; }
+  .ig-sign.play .ig-face { -webkit-animation: ig-shine 1.2s ease-in-out 1s 2; animation: ig-shine 1.2s ease-in-out 1s 2; }
+  .ig-sign.play .ig-finger { -webkit-animation: ig-poke .7s ease-in-out 1.4s 3; animation: ig-poke .7s ease-in-out 1.4s 3; }
+  /* running marquee lights: each phase is lit a third of the time, one step behind the last */
+  .ig-sign.lit .ig-ph0, .ig-sign.lit .ig-ph1, .ig-sign.lit .ig-ph2 { will-change: opacity; -webkit-animation: ig-chase .9s linear infinite; animation: ig-chase .9s linear infinite; }
+  .ig-sign.lit .ig-ph1 { -webkit-animation-delay: -.6s; animation-delay: -.6s; }
+  .ig-sign.lit .ig-ph2 { -webkit-animation-delay: -.3s; animation-delay: -.3s; }
+}
+@-webkit-keyframes ig-chase { 0%, 30% { opacity: 1; } 36%, 100% { opacity: .12; } }
+@keyframes ig-chase { 0%, 30% { opacity: 1; } 36%, 100% { opacity: .12; } }
+@-webkit-keyframes ig-shake { 0%, 100% { -webkit-transform: rotate(-2deg); } 15% { -webkit-transform: rotate(-8deg) scale(1.08); } 35% { -webkit-transform: rotate(5deg) scale(1.08); } 55% { -webkit-transform: rotate(-6deg) scale(1.04); } 75% { -webkit-transform: rotate(3deg); } }
+@keyframes ig-shake { 0%, 100% { transform: rotate(-2deg); } 15% { transform: rotate(-8deg) scale(1.08); } 35% { transform: rotate(5deg) scale(1.08); } 55% { transform: rotate(-6deg) scale(1.04); } 75% { transform: rotate(3deg); } }
+@-webkit-keyframes ig-pulse { 0% { opacity: .8; -webkit-transform: scale(1); } 100% { opacity: 0; -webkit-transform: scale(1.03, 1.45); } }
+@keyframes ig-pulse { 0% { opacity: .8; transform: scale(1); } 100% { opacity: 0; transform: scale(1.03, 1.45); } }
+@-webkit-keyframes ig-shine { from { background-position: 100% 0, 0 0; } to { background-position: 0% 0, 0 0; } }
+@keyframes ig-shine { from { background-position: 100% 0, 0 0; } to { background-position: 0% 0, 0 0; } }
+@-webkit-keyframes ig-poke { 0%, 100% { -webkit-transform: translate(0, 0); } 50% { -webkit-transform: translate(-5px, -9px); } }
+@keyframes ig-poke { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-5px, -9px); } }
+/* tassels swinging in the wind: the top stays put, the bottoms swing */
+@-webkit-keyframes ig-sway { 0%, 100% { -webkit-transform: skewX(0); } 25% { -webkit-transform: skewX(10deg); } 75% { -webkit-transform: skewX(-10deg); } }
+@keyframes ig-sway { 0%, 100% { transform: skewX(0); } 25% { transform: skewX(10deg); } 75% { transform: skewX(-10deg); } }
 footer { text-align: center; color: var(--muted); font-size: .8rem; }
 footer .thanks { display: block; font: 700 1.2rem/1.2 var(--display); color: var(--yellow); }
 button:focus-visible, a:focus-visible, textarea:focus-visible, .other:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
@@ -160,6 +222,10 @@ button:focus-visible, a:focus-visible, textarea:focus-visible, .other:focus-visi
   .btn span { font-size: 1.08rem; }
   .guide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .btn-again { padding: 10px 14px; font-size: .95rem; }
+  .ig-sign { padding: 14px; }
+  .ig { padding-left: 12px; padding-right: 12px; }
+  .ig-flower { margin: 0 4px; font-size: 1.05rem; }
+  .ig-face { padding: 10px 12px; }
 }
 /* phone on its side: a smaller logo so the first choices show without scrolling */
 @media (orientation: landscape) and (max-height: 500px) {
@@ -272,9 +338,19 @@ button:focus-visible, a:focus-visible, textarea:focus-visible, .other:focus-visi
 
   <p class="honest"><b>Something not right?</b> Tell us honestly on Google, or ask for Chirag at the counter. We read every review.</p>
 
-  <section class="links" aria-label="Follow us">
-    <a class="insta" href="https://www.instagram.com/thedesitacocompany/" target="_blank" rel="noopener">Follow us on Instagram</a>
-  </section>
+  <section class="ig-sign" id="ig" aria-label="Follow us on Instagram"><div class="ig">
+    <span class="ig-fringe" aria-hidden="true"></span>
+    <p class="ig-thanks" id="ig-thanks" hidden>Review diya? Aap legend ho! &#128588;</p>
+    <p class="ig-warn"><span class="ig-flower" aria-hidden="true">&#10047;</span><span class="ig-paint" id="ig-warn">Tap mat karna!</span><span class="ig-flower" aria-hidden="true">&#10047;</span></p>
+    <p class="ig-line" id="ig-line">Sach mein. Hamari reels dekhte hi taco ki craving lag jaati hai.</p>
+    <a class="ig-btn" id="ig-btn" href="https://www.instagram.com/thedesitacocompany/" target="_blank" rel="noopener" aria-label="Follow The Desi Taco Co. on Instagram, @thedesitacocompany">
+      <span class="ig-face"><svg class="ig-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.2" y="2.2" width="19.6" height="19.6" rx="5.6" fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="12" cy="12" r="4.6" fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="17.6" cy="6.4" r="1.45" fill="#fff"/></svg><span class="ig-label"><span class="ig-cta">Follow <b>OK</b> Please</span><span class="ig-handle">@thedesitacocompany</span></span></span>
+      <span class="ig-finger" aria-hidden="true">&#128070;</span>
+    </a>
+    <p class="ig-small" id="ig-small">570+ taco lovers ne yeh warning ignore kar di &#128527;</p>
+    <p class="ig-slogan">Dekho magar pyaar se</p>
+    <span class="ig-hazard" aria-hidden="true"></span>
+  </div></section>
 
   <footer><span class="thanks">Shukriya!</span>The Desi Taco Co. &middot; Salunkhe Vihar, Pune</footer>
 </main>
@@ -315,6 +391,7 @@ button:focus-visible, a:focus-visible, textarea:focus-visible, .other:focus-visi
   function ready() {
     if (anyPicked()) { hint.textContent = "All set! Tap Write my review."; hint.className = "hint"; }
     else { hint.textContent = "Pick at least one thing above."; hint.className = "hint"; }
+    igPersonal();
   }
   // briefly light up the part that still needs a tap
   function nudge(el) {
@@ -480,6 +557,108 @@ button:focus-visible, a:focus-visible, textarea:focus-visible, .other:focus-visi
     }
     note.innerHTML = "Copied! Paste it on Google. Google didn't open? <a href='" + GOOGLE + "' target='_blank' rel='noopener'>Open it here</a>.";
     note.className = "status ok";
+  });
+
+  // Instagram's "forbidden button" (see the .ig styles for the idea)
+  var ig = document.getElementById("ig");
+  var igBtn = document.getElementById("ig-btn");
+  var igWarn = document.getElementById("ig-warn");
+  var igLine = document.getElementById("ig-line");
+  var igSmall = document.getElementById("ig-small");
+  var igThanks = document.getElementById("ig-thanks");
+  var IG_LINE = igLine.textContent;
+  var igTapped = false, igAway = false, wentToGoogle = false;
+  // restart the little act (shake, tassel sway, pulse, shine, the poking finger)
+  function igAct() { ig.classList.remove("play"); void ig.offsetWidth; ig.classList.add("play"); }
+  // Marquee bulbs evenly round the frame's rounded rectangle: an unlit row, and
+  // three lit layers that take turns (the chase). Laid out again whenever the
+  // sign changes size (rotation, text changing).
+  var bulbLayers = [];
+  function bulbs() {
+    var w = ig.offsetWidth, h = ig.offsetHeight;
+    if (!w || !h) return;
+    bulbLayers.forEach(function (d) { ig.removeChild(d); });
+    bulbLayers = [];
+    var inset = 8, rc = 18, x0 = inset, y0 = inset, x1 = w - inset, y1 = h - inset;
+    var sw = x1 - x0 - 2 * rc, sh = y1 - y0 - 2 * rc, arc = Math.PI * rc / 2;
+    var segs = [["l", sw, x0 + rc, y0, 1, 0], ["a", arc, x1 - rc, y0 + rc, -90], ["l", sh, x1, y0 + rc, 0, 1], ["a", arc, x1 - rc, y1 - rc, 0],
+      ["l", sw, x1 - rc, y1, -1, 0], ["a", arc, x0 + rc, y1 - rc, 90], ["l", sh, x0, y1 - rc, 0, -1], ["a", arc, x0 + rc, y0 + rc, 180]];
+    var total = 2 * sw + 2 * sh + 4 * arc, n = Math.max(12, Math.round(total / 23)), step = total / n;
+    function at(s) {
+      for (var i = 0; i < segs.length; i++) {
+        var g = segs[i];
+        if (s <= g[1] || i === segs.length - 1) {
+          if (g[0] === "l") return [g[2] + g[4] * s, g[3] + g[5] * s];
+          var a = (g[4] + 90 * Math.min(s, g[1]) / g[1]) * Math.PI / 180;
+          return [g[2] + rc * Math.cos(a), g[3] + rc * Math.sin(a)];
+        }
+        s -= g[1];
+      }
+    }
+    var layers = ["ig-off", "ig-ph0", "ig-ph1", "ig-ph2"].map(function (c) {
+      var d = document.createElement("span");
+      d.className = "ig-bulbs " + c;
+      d.setAttribute("aria-hidden", "true");
+      return d;
+    });
+    for (var j = 0; j < n; j++) {
+      var p = at(j * step + step / 2);
+      [0, 1 + j % 3].forEach(function (k) {
+        var b = document.createElement("i");
+        b.style.left = p[0].toFixed(1) + "px";
+        b.style.top = p[1].toFixed(1) + "px";
+        layers[k].appendChild(b);
+      });
+    }
+    layers.forEach(function (d) { ig.appendChild(d); bulbLayers.push(d); });
+  }
+  bulbs();
+  if (window.ResizeObserver) {
+    var bulbSize = "";
+    new ResizeObserver(function () {
+      var s = ig.offsetWidth + "x" + ig.offsetHeight;
+      if (s !== bulbSize) { bulbSize = s; bulbs(); }
+    }).observe(ig);
+  } else window.addEventListener("resize", bulbs);
+  // what they picked makes it personal: "Abhi bhi Andhra pepper fry taco yaad aa raha hai?"
+  function igPersonal() {
+    var D = window.ReviewDraft;
+    if (igTapped || !D) return;
+    var had = picked("had");
+    var f = had.filter(function (h) { return D.FLAVOUR[h]; }).map(function (h) { return D.FLAVOUR[h]; })[0];
+    var d = had.filter(function (h) { return D.DISH[h]; }).map(function (h) { return D.DISH[h]; })[0];
+    var name = f && d ? f + " " + d : d || f;
+    igLine.textContent = name ? "Abhi bhi " + name + " yaad aa " + (/s$/.test(name) ? "rahe hain" : "raha hai") + "? Toh bilkul tap mat karna." : IG_LINE;
+  }
+  // the act plays the first time the sign is half on screen; the bulbs only
+  // chase while any of it is on screen (no work, no battery, when it isn't)
+  if (window.IntersectionObserver) {
+    var igPlayed = false;
+    new IntersectionObserver(function (es) {
+      var e = es[es.length - 1];
+      if (e.isIntersecting) ig.classList.add("lit"); else ig.classList.remove("lit");
+      if (!igPlayed && e.intersectionRatio >= 0.5) { igPlayed = true; igAct(); }
+    }, { threshold: [0, 0.5] }).observe(ig);
+  } else { ig.classList.add("lit"); igAct(); }
+  post.addEventListener("click", function () { if (review) wentToGoogle = true; });
+  igBtn.addEventListener("click", function () { igAway = true; });
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState !== "visible") return;
+    if (igAway) {
+      // back from Instagram: the payoff
+      igAway = false;
+      igTapped = true;
+      igWarn.textContent = "Der ho gayi!";
+      igLine.textContent = "Ab bhookh lagi na? 😋 Counter pe milte hain.";
+      igSmall.textContent = "Follow kiya? Taco gang mein swagat hai! 🌮";
+      igAct();
+    } else if (wentToGoogle) {
+      // back from posting the review: one favour done, the second is easier
+      wentToGoogle = false;
+      igThanks.hidden = false;
+      try { ig.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) { ig.scrollIntoView(true); }
+      setTimeout(igAct, 500);
+    }
   });
 
   // Copy that works on every phone. The old-style copy runs instantly inside
